@@ -1,0 +1,565 @@
+<\!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BULK UP</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0c;--s1:#151515;--s2:#1c1c1c;--s3:#222;--border:#2e2e2e;--accent:#d4ff47;--orange:#ff6b35;--blue:#4db8ff;--text:#efefef;--muted:#5a5a5a;--red:#ff4545;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh;overflow-x:hidden;}
+.hdr{padding:18px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);z-index:200;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;color:var(--accent);}
+.logo span{color:var(--text);}
+.hdr-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);}
+.creatine-badge{display:inline-block;background:rgba(212,255,71,0.12);border:1px solid var(--accent);color:var(--accent);font-size:10px;padding:3px 9px;border-radius:20px;margin-top:4px;cursor:pointer;font-family:'DM Mono',monospace;}
+.creatine-badge.done{background:rgba(212,255,71,0.1);text-decoration:line-through;color:var(--muted);border-color:var(--muted);}
+.nav{display:flex;gap:3px;padding:8px 20px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nb{padding:7px 13px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:6px;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .15s;}
+.nb.active{background:var(--accent);color:#0c0c0c;border-color:var(--accent);}
+.nb:hover:not(.active){border-color:var(--accent);color:var(--accent);}
+.main{padding:18px 20px;max-width:860px;margin:0 auto;}
+.tab{display:none;}.tab.active{display:block;}
+.card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;}
+.ct{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1.5px;margin-bottom:12px;color:var(--accent);}
+.sub{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5;}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.sb{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;color:var(--accent);}
+.sl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:3px;}
+.pbw{background:var(--s2);border-radius:100px;height:8px;overflow:hidden;margin:10px 0 5px;}
+.pb{height:100%;background:linear-gradient(90deg,var(--accent),#aadd00);border-radius:100px;transition:width .6s ease;}
+.plabs{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;}
+.cald{display:flex;align-items:center;gap:16px;margin-bottom:12px;}
+.cr{position:relative;width:84px;height:84px;flex-shrink:0;}
+.cr svg{transform:rotate(-90deg);}
+.crc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+.crn{font-family:'Bebas Neue',sans-serif;font-size:20px;line-height:1;color:var(--accent);}
+.crl{font-size:8px;color:var(--muted);text-transform:uppercase;}
+.ci{flex:1;}
+.cir{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;}
+.cil{color:var(--muted);}
+.civ{font-family:'DM Mono',monospace;}
+.mr2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.mc{background:var(--s2);border-radius:10px;padding:10px;text-align:center;}
+.mn{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:5px;}
+.mbw{background:var(--border);border-radius:100px;height:5px;margin:4px 0;overflow:hidden;}
+.mb{height:100%;border-radius:100px;transition:width .4s;}
+.mb.p{background:var(--orange);}
+.mb.c{background:var(--blue);}
+.mb.f{background:#f0c040;}
+.mv{font-family:'DM Mono',monospace;font-size:12px;}
+.mg{font-size:10px;color:var(--muted);}
+.ff{display:grid;grid-template-columns:1fr 70px 70px auto;gap:6px;margin-bottom:12px;}
+.ff input,.ff select{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:9px 10px;color:var(--text);font-family:'Syne',sans-serif;font-size:12px;}
+.ff input:focus,.ff select:focus{outline:none;border-color:var(--accent);}
+.badd{background:var(--accent);border:none;border-radius:8px;padding:9px 13px;color:#0c0c0c;font-weight:700;cursor:pointer;font-size:12px;transition:opacity .15s;font-family:'Syne',sans-serif;white-space:nowrap;}
+.badd:hover{opacity:.85;}
+.qf{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
+.qb{background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font-size:11px;color:var(--text);cursor:pointer;transition:all .15s;font-family:'Syne',sans-serif;}
+.qb:hover{border-color:var(--accent);color:var(--accent);}
+.ms{margin-bottom:12px;}
+.mh{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);padding:4px 0;border-bottom:1px solid var(--border);margin-bottom:6px;display:flex;justify-content:space-between;}
+.fi{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--s2);font-size:12px;}
+.fin{flex:1;}
+.fic{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);margin-right:8px;}
+.fim{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-right:8px;}
+.brm{background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 5px;border-radius:4px;}
+.brm:hover{color:var(--red);}
+.photo-area{border:2px dashed var(--border);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:12px;position:relative;}
+.photo-area:hover{border-color:var(--accent);}
+.photo-area input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.photo-icon{font-size:28px;margin-bottom:6px;}
+.photo-label{font-size:12px;color:var(--muted);}
+.photo-label span{color:var(--accent);}
+.photo-preview{width:100%;max-height:200px;object-fit:cover;border-radius:8px;margin-bottom:10px;display:none;}
+.ai-result{background:var(--s2);border:1px solid var(--accent);border-radius:10px;padding:12px;margin-bottom:10px;display:none;}
+.air-title{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:8px;}
+.ai-item{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--border);}
+.ai-item:last-child{border:none;}
+.ai-cals{font-family:'DM Mono',monospace;color:var(--accent);}
+.ai-loading{text-align:center;padding:16px;color:var(--muted);font-size:12px;display:none;}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin-right:6px;vertical-align:middle;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wdays{display:flex;flex-direction:column;gap:8px;}
+.wday{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all .2s;position:relative;}
+.wday.training{border-left:3px solid var(--accent);}
+.wday.today{border-color:var(--accent);}
+.wday:hover{transform:translateX(2px);}
+.wd-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.wd-day{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;}
+.wd-type{font-size:10px;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+.wd-tag{font-size:10px;padding:3px 9px;border-radius:20px;font-family:'DM Mono',monospace;}
+.wd-tag.rest{background:rgba(90,90,90,0.2);color:var(--muted);}
+.wd-tag.lift{background:rgba(212,255,71,0.15);color:var(--accent);}
+.wd-tag.today-tag{background:var(--accent);color:#0c0c0c;font-weight:700;}
+.wd-preview{font-size:11px;color:var(--muted);margin-top:6px;}
+.lf{display:grid;grid-template-columns:1fr 50px 50px 60px auto;gap:6px;margin-bottom:10px;}
+.lf input{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:8px 9px;color:var(--text);font-family:'Syne',sans-serif;font-size:12px;}
+.lf input:focus{outline:none;border-color:var(--accent);}
+.ls{display:flex;flex-direction:column;gap:4px;}
+.lsi{display:flex;justify-content:space-between;align-items:center;background:var(--s2);padding:7px 10px;border-radius:8px;font-size:12px;}
+.lst{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:500;display:none;align-items:flex-end;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--s1);border:1px solid var(--border);border-top:1px solid var(--accent);border-radius:16px 16px 0 0;width:100%;max-width:600px;max-height:88vh;overflow-y:auto;padding:20px;position:relative;}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px;}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--s2);border:none;color:var(--muted);font-size:18px;cursor:pointer;border-radius:6px;padding:4px 10px;}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--accent);margin-bottom:2px;}
+.modal-type{font-size:11px;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;}
+.ex-table{width:100%;border-collapse:collapse;margin-bottom:16px;}
+.ex-table th{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:6px 8px;text-align:left;border-bottom:1px solid var(--border);}
+.ex-table td{padding:9px 8px;font-size:12px;border-bottom:1px solid var(--s2);}
+.ex-table tr:last-child td{border:none;}
+.ex-sets-td{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap;}
+.yt-section{margin-bottom:16px;}
+.yt-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;}
+.yt-grid{display:flex;flex-direction:column;gap:7px;}
+.yt-card{display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px;text-decoration:none;color:var(--text);transition:border-color .15s;}
+.yt-card:hover{border-color:#ff0000;}
+.yt-thumb{width:50px;height:36px;background:var(--s3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.yt-info{flex:1;}
+.yt-name{font-size:12px;font-weight:600;margin-bottom:2px;}
+.yt-ch{font-size:10px;color:var(--muted);}
+.yt-badge{background:#ff0000;color:#fff;font-size:9px;padding:2px 6px;border-radius:3px;font-family:'DM Mono',monospace;white-space:nowrap;}
+.nut-tip{background:rgba(212,255,71,0.05);border:1px solid rgba(212,255,71,0.2);border-radius:10px;padding:12px;font-size:12px;line-height:1.7;color:#ccc;}
+.nut-tip strong{color:var(--accent);}
+.muscle-wrap{display:flex;gap:10px;margin-bottom:16px;background:var(--s2);border-radius:12px;padding:14px;align-items:flex-start;}
+.muscle-side{flex:1;display:flex;flex-direction:column;align-items:center;}
+.muscle-side-label{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;font-family:'DM Mono',monospace;}
+.muscle-side svg{width:100%;max-width:130px;height:auto;display:block;}
+.muscle-legend{display:flex;gap:10px;justify-content:center;margin-top:10px;margin-bottom:12px;flex-wrap:wrap;}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--muted);}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.leg-dot.pr{background:#d4ff47;}
+.leg-dot.sc{background:#ff6b35;}
+.muscle-tags-wrap{margin-bottom:14px;}
+.muscle-tags-title{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;}
+.muscle-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.mtag{padding:3px 10px;border-radius:20px;font-size:11px;font-family:'DM Mono',monospace;}
+.mtag.pr{background:rgba(212,255,71,0.12);color:var(--accent);border:1px solid rgba(212,255,71,0.25);}
+.mtag.sc{background:rgba(255,107,53,0.1);color:var(--orange);border:1px solid rgba(255,107,53,0.2);}
+.mpt{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap;}
+.mptb{padding:6px 12px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:6px;font-size:12px;cursor:pointer;transition:all .15s;font-family:'Syne',sans-serif;}
+.mptb.active{background:var(--s2);border-color:var(--accent);color:var(--accent);}
+.mb2{background:var(--s2);border-radius:10px;padding:11px;margin-bottom:8px;}
+.mbt2{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--orange);margin-bottom:6px;}
+.mi{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid var(--border);}
+.mi:last-child{border:none;}
+.mic{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);}
+.dtotal{background:var(--s1);border:1px solid var(--accent);border-radius:8px;padding:9px 12px;display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:12px;margin-top:6px;}
+.wf{display:flex;gap:7px;margin-bottom:12px;}
+.wf input{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-family:'DM Mono',monospace;font-size:13px;width:130px;}
+.wf input:focus{outline:none;border-color:var(--accent);}
+.we{display:flex;flex-direction:column;gap:4px;}
+.wei{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--s2);border-radius:8px;font-family:'DM Mono',monospace;font-size:12px;}
+.wev{color:var(--accent);font-size:15px;}
+.wed2{color:var(--muted);font-size:10px;}
+.wedelta{font-size:11px;}
+.wedelta.up{color:var(--accent);}
+.wedelta.dn{color:var(--red);}
+.cw{height:100px;display:flex;align-items:flex-end;gap:3px;padding-bottom:3px;margin-bottom:10px;}
+.cbc{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;}
+.cbar{width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:3px;opacity:.75;}
+.cbl{font-size:8px;color:var(--muted);margin-top:3px;font-family:'DM Mono',monospace;}
+.tc{background:var(--s2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:8px;font-size:12px;line-height:1.6;}
+.tt{font-weight:700;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.shake-card{background:linear-gradient(135deg,rgba(212,255,71,0.07),rgba(212,255,71,0.02));border:1px solid rgba(212,255,71,0.2);border-radius:12px;padding:16px;margin-bottom:12px;}
+.shake-title{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1px;color:var(--accent);margin-bottom:10px;}
+.shake-ing{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;}
+.shake-ing:last-of-type{border:none;}
+.shake-dot{width:5px;height:5px;background:var(--accent);border-radius:50%;flex-shrink:0;}
+.shake-macro{background:var(--s2);border-radius:8px;padding:10px;display:flex;justify-content:space-between;margin-top:10px;}
+@media(max-width:560px){
+  .main{padding:12px;}
+  .hdr{padding:12px 14px;}
+  .nav{padding:7px 12px;}
+  .ff{grid-template-columns:1fr 60px auto;}
+  .ff input:nth-child(3){display:none;}
+  .lf{grid-template-columns:1fr 44px 44px auto;}
+  .lf input:nth-child(4){display:none;}
+}
+.chat-container{display:flex;flex-direction:column;height:calc(100vh - 140px);min-height:500px;}
+.chat-messages{flex:1;overflow-y:auto;padding:4px 0 12px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+.chat-messages::-webkit-scrollbar{width:4px;}
+.chat-messages::-webkit-scrollbar-track{background:transparent;}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.chat-msg{display:flex;gap:10px;align-items:flex-end;animation:msgIn .2s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.chat-msg.user{flex-direction:row-reverse;}
+.chat-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--s2);border:1px solid var(--border);}
+.chat-msg.user .chat-avatar{background:var(--accent);border-color:var(--accent);}
+.chat-bubble{max-width:80%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.6;}
+.chat-msg.ai .chat-bubble{background:var(--s1);border:1px solid var(--border);border-bottom-left-radius:4px;}
+.chat-msg.user .chat-bubble{background:var(--accent);color:#0c0c0c;border-bottom-right-radius:4px;font-weight:500;}
+.chat-name{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px;font-family:'DM Mono',monospace;}
+.chat-msg.user .chat-name{display:none;}
+.chat-typing{display:flex;gap:4px;align-items:center;padding:4px 0;}
+.chat-dot{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:bounce .9s infinite;}
+.chat-dot:nth-child(2){animation-delay:.15s;}
+.chat-dot:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-top:1px solid var(--border);}
+.sugg-btn{background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:6px 12px;font-size:11px;color:var(--text);cursor:pointer;transition:all .15s;font-family:'Syne',sans-serif;white-space:nowrap;}
+.sugg-btn:hover{border-color:var(--accent);color:var(--accent);}
+.chat-input-row{display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--border);}
+.chat-input{flex:1;background:var(--s2);border:1px solid var(--border);border-radius:24px;padding:11px 16px;color:var(--text);font-family:'Syne',sans-serif;font-size:13px;outline:none;transition:border-color .15s;}
+.chat-input:focus{border-color:var(--accent);}
+.chat-send{width:42px;height:42px;background:var(--accent);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#0c0c0c;flex-shrink:0;transition:opacity .15s;}
+.chat-send:hover{opacity:.85;}
+.chat-send:disabled{opacity:.4;cursor:not-allowed;}
+.chat-md strong{color:var(--accent);}
+.chat-md ul{padding-left:16px;margin:6px 0;}
+.chat-md li{margin-bottom:3px;}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="logo">BULK<span>UP</span></div>
+  <div style="text-align:right;">
+    <div class="hdr-date" id="hdrDate"></div>
+    <div class="creatine-badge" id="creatineBadge" onclick="toggleCreatine()">⚡ 5g creatine today</div>
+  </div>
+</div>
+<div class="nav">
+  <button class="nb active" onclick="showTab('dashboard',this)">Dashboard</button>
+  <button class="nb" onclick="showTab('food',this)">Food Log</button>
+  <button class="nb" onclick="showTab('photo',this)">📷 Photo</button>
+  <button class="nb" onclick="showTab('mealplan',this)">Meal Plan</button>
+  <button class="nb" onclick="showTab('workout',this)">Workouts</button>
+  <button class="nb" onclick="showTab('weightlog',this)">Weight</button>
+  <button class="nb" onclick="showTab('shakes',this)">Shakes</button>
+  <button class="nb" onclick="showTab('chat',this)">🤖 Coach</button>
+</div>
+<div class="main">
+<div class="tab active" id="tab-dashboard">
+  <div class="card">
+    <div class="ct">YOUR BULK</div>
+    <div class="sg">
+      <div class="sb"><div class="sn" id="dc">130</div><div class="sl">Current lbs</div></div>
+      <div class="sb"><div class="sn">150</div><div class="sl">Goal lbs</div></div>
+      <div class="sb"><div class="sn" id="dr">20</div><div class="sl">To Gain</div></div>
+    </div>
+    <div class="pbw"><div class="pb" id="gb" style="width:0%"></div></div>
+    <div class="plabs"><span>Start ~115</span><span id="gp">0% to goal</span><span>Goal 150</span></div>
+  </div>
+  <div class="card">
+    <div class="ct">TODAY'S CALORIES</div>
+    <div class="cald">
+      <div class="cr">
+        <svg width="84" height="84" viewBox="0 0 84 84">
+          <circle cx="42" cy="42" r="35" fill="none" stroke="#2e2e2e" stroke-width="7"/>
+          <circle cx="42" cy="42" r="35" fill="none" stroke="#d4ff47" stroke-width="7" stroke-dasharray="219.9" stroke-dashoffset="219.9" stroke-linecap="round" id="calCircle"/>
+        </svg>
+        <div class="crc"><div class="crn" id="calEaten">0</div><div class="crl">eaten</div></div>
+      </div>
+      <div class="ci">
+        <div class="cir"><span class="cil">Daily Target</span><span class="civ" style="color:var(--accent)">3,100 kcal</span></div>
+        <div class="cir"><span class="cil">Remaining</span><span class="civ" id="calRem">3,100</span></div>
+        <div class="cir"><span class="cil">Protein Target</span><span class="civ" style="color:var(--orange)">150g</span></div>
+        <div class="cir"><span class="cil">Protein Today</span><span class="civ" id="dprot">0g</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">MACROS</div>
+    <div class="mr2">
+      <div class="mc"><div class="mn">Protein</div><div class="mbw"><div class="mb p" id="barp" style="width:0%"></div></div><div class="mv" id="mvp">0g</div><div class="mg">/ 150g</div></div>
+      <div class="mc"><div class="mn">Carbs</div><div class="mbw"><div class="mb c" id="barc" style="width:0%"></div></div><div class="mv" id="mvc">0g</div><div class="mg">/ 380g</div></div>
+      <div class="mc"><div class="mn">Fat</div><div class="mbw"><div class="mb f" id="barf" style="width:0%"></div></div><div class="mv" id="mvf">0g</div><div class="mg">/ 90g</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">DAILY CHECKLIST</div>
+    <div style="font-size:13px;line-height:2.2;color:#ccc;">
+      <div>🥚 High protein breakfast — eggs or yogurt bowl</div>
+      <div>🥤 1 Vega shake with Naked PB + honey</div>
+      <div>🥪 Deli meat sandwich for lunch</div>
+      <div>🍗 Chicken + rice dinner</div>
+      <div>⚡ 5g creatine — mix in anything (tap badge above)</div>
+      <div>😴 8+ hours sleep</div>
+      <div>💧 3L water on lift days</div>
+    </div>
+  </div>
+</div>
+<div class="tab" id="tab-food">
+  <div class="card">
+    <div class="ct">LOG YOUR FOOD</div>
+    <p class="sub">Your foods — quick tap to add. Target 3,100 kcal/day.</p>
+    <div class="qf">
+      <div style="font-size:10px;color:var(--muted);width:100%;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">Your Pantry &amp; Fridge</div>
+      <button class="qb" onclick="qa('Vega Protein Shake (1.5 scoops + milk)',250,35,14,6,'Post-Workout')">Vega Shake</button>
+      <button class="qb" onclick="qa('Naked PB Powder (2 tbsp)',60,8,5,2,'Snack')">Naked PB Powder</button>
+      <button class="qb" onclick="qa('Eggs x2 scrambled',140,12,1,10,'Breakfast')">Eggs x2</button>
+      <button class="qb" onclick="qa('Eggs x3 scrambled',210,18,1,15,'Breakfast')">Eggs x3</button>
+      <button class="qb" onclick="qa('Liberte Yogurt (3/4 cup)',130,10,14,4,'Breakfast')">Yogurt Bowl</button>
+      <button class="qb" onclick="qa('2% Milk Happy Planet (1 cup)',120,8,12,5,'Breakfast')">Milk (1 cup)</button>
+      <button class="qb" onclick="qa('Deli Meat Sandwich (2 bread + meat + cheese)',420,24,38,14,'Lunch')">Deli Sandwich</button>
+      <button class="qb" onclick="qa('Deli Meat - Salami/Ham (4 slices)',120,9,1,9,'Lunch')">Deli Meat</button>
+      <button class="qb" onclick="qa('Cheddar Cheese (2 slices)',110,7,0,9,'Snack')">Cheddar x2</button>
+      <button class="qb" onclick="qa('Bread Whole Wheat (2 slices)',140,6,24,2,'Lunch')">Bread x2</button>
+      <button class="qb" onclick="qa('Chicken Breast (200g)',330,62,0,7,'Dinner')">Chicken 200g</button>
+      <button class="qb" onclick="qa('White Rice (1.5 cups cooked)',309,6,66,0,'Dinner')">Rice 1.5 cups</button>
+      <button class="qb" onclick="qa('Organic Peanut Butter (2 tbsp)',190,7,6,16,'Snack')">Peanut Butter</button>
+      <button class="qb" onclick="qa('Fireweed Honey (1 tbsp)',60,0,17,0,'Pre-Workout')">Honey (1 tbsp)</button>
+      <button class="qb" onclick="qa('Cottage Cheese (3/4 cup)',155,21,6,4,'Snack')">Cottage Cheese</button>
+      <button class="qb" onclick="qa('Protein Bar (Quest/Kirkland)',200,20,22,7,'Snack')">Protein Bar</button>
+      <button class="qb" onclick="qa('Collagen Powder (1 scoop)',35,9,0,0,'Breakfast')">Collagen</button>
+      <button class="qb" onclick="qa('Toast with PB and Honey (2 slices)',280,9,36,12,'Breakfast')">Toast + PB + Honey</button>
+    </div>
+    <div class="ff">
+      <input type="text" id="fn" placeholder="Food name"/>
+      <input type="number" id="fc" placeholder="Cals" min="0"/>
+      <input type="number" id="fp" placeholder="Protein g" min="0"/>
+      <select id="fm" style="background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:9px 10px;color:var(--text);font-family:'Syne',sans-serif;font-size:12px;">
+        <option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option><option>Pre-Workout</option><option>Post-Workout</option>
+      </select>
+      <button class="badd" onclick="addFood()">+ Add</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">TODAY'S LOG</div>
+    <div id="flbody"><div style="color:var(--muted);font-size:12px;text-align:center;padding:18px;">No food logged yet.</div></div>
+  </div>
+</div>
+<div class="tab" id="tab-photo">
+  <div class="card">
+    <div class="ct">PHOTO FOOD LOG</div>
+    <p class="sub">Snap a photo of your meal. AI estimates calories and macros and logs it for you.</p>
+    <div class="photo-area" id="photoArea">
+      <input type="file" accept="image/*" id="photoInput" onchange="handlePhoto(event)"/>
+      <div class="photo-icon">📸</div>
+      <div class="photo-label">Tap to take photo or <span>upload from camera roll</span></div>
+    </div>
+    <img id="photoPreview" class="photo-preview"/>
+    <div class="ai-loading" id="aiLoading"><span class="spinner"></span>Analyzing your meal...</div>
+    <div class="ai-result" id="aiResult">
+      <div class="air-title">AI Estimate</div>
+      <div id="aiItems"></div>
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <button class="badd" style="flex:1;" onclick="logAiResult()">Log This Meal</button>
+        <button onclick="resetPhoto()" style="background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:9px 13px;color:var(--muted);cursor:pointer;font-family:'Syne',sans-serif;font-size:12px;">Retake</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">HOW IT WORKS</div>
+    <div style="font-size:12px;line-height:2;color:#ccc;">
+      <div>1. Take or upload a photo of your food</div>
+      <div>2. Claude AI identifies what's on the plate</div>
+      <div>3. Estimates calories and protein per item</div>
+      <div>4. One tap logs everything to your diary</div>
+    </div>
+    <div style="margin-top:10px;padding:10px;background:rgba(212,255,71,0.04);border-radius:8px;font-size:11px;color:var(--muted);">
+      Works best with a clear overhead photo. Estimates are approximate — consistency matters more than perfection.
+    </div>
+  </div>
+</div>
+<div class="tab" id="tab-mealplan">
+  <div class="card">
+    <div class="ct">WEEKLY MEAL PLAN</div>
+    <p class="sub">Built around your actual food. ~3,100 kcal/day using what you have.</p>
+    <div class="mpt">
+      <button class="mptb active" onclick="showMealDay('mon',this)">Mon</button>
+      <button class="mptb" onclick="showMealDay('tue',this)">Tue</button>
+      <button class="mptb" onclick="showMealDay('wed',this)">Wed</button>
+      <button class="mptb" onclick="showMealDay('thu',this)">Thu</button>
+      <button class="mptb" onclick="showMealDay('fri',this)">Fri</button>
+      <button class="mptb" onclick="showMealDay('sat',this)">Sat</button>
+      <button class="mptb" onclick="showMealDay('sun',this)">Sun</button>
+    </div>
+    <div id="mpContent"></div>
+  </div>
+</div>
+<div class="tab" id="tab-workout">
+  <div class="card">
+    <div class="ct">YOUR PROGRAM — TAP FOR DETAILS</div>
+    <p class="sub">Tap any training day for the full exercise breakdown and YouTube form videos.</p>
+    <div class="wdays" id="wdaysList"></div>
+  </div>
+  <div class="card">
+    <div class="ct">LOG TODAY'S SETS</div>
+    <div class="lf">
+      <input type="text" id="en" placeholder="Exercise"/>
+      <input type="number" id="es" placeholder="Sets"/>
+      <input type="number" id="er" placeholder="Reps"/>
+      <input type="number" id="ew" placeholder="lbs"/>
+      <button class="badd" onclick="logSet()">+ Log</button>
+    </div>
+    <div class="ls" id="loggedSets"><div style="color:var(--muted);font-size:12px;text-align:center;padding:10px;">Nothing logged yet today.</div></div>
+  </div>
+</div>
+<div class="tab" id="tab-weightlog">
+  <div class="card">
+    <div class="ct">WEIGHT TRACKER</div>
+    <p class="sub">Every morning — after bathroom, before food. Same time every day.</p>
+    <div class="wf">
+      <input type="number" id="wi" placeholder="e.g. 131.5" step="0.1" min="80" max="400"/>
+      <button class="badd" onclick="logWeight()">+ Log</button>
+    </div>
+    <div class="cw" id="wChart"><div style="color:var(--muted);font-size:11px;align-self:center;margin:auto;">Log weight to see chart</div></div>
+    <div class="we" id="wEntries"><div style="color:var(--muted);font-size:12px;text-align:center;padding:10px;">No entries yet.</div></div>
+  </div>
+  <div class="card">
+    <div class="ct">TIMELINE TO 150</div>
+    <div style="background:var(--s2);border-radius:10px;padding:12px;font-size:12px;line-height:2.2;">
+      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:4px;"><span style="color:var(--muted);">Slow and clean (0.5lb/wk)</span><span style="font-family:'DM Mono',monospace;">~40 weeks</span></div>
+      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:4px;"><span style="color:var(--muted);">Moderate (1lb/wk)</span><span style="font-family:'DM Mono',monospace;">~20 weeks</span></div>
+      <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Aggressive (2lb/wk)</span><span style="font-family:'DM Mono',monospace;color:var(--orange);">~10 wks (summer)</span></div>
+    </div>
+    <div style="margin-top:10px;padding:10px;background:rgba(212,255,71,0.04);border-radius:8px;font-size:11px;color:var(--muted);line-height:1.6;">
+      At your age 2lb/week is doable. Some will be fat — that's fine, your metabolism will handle it. Focus on the lifts going up.
+    </div>
+  </div>
+</div>
+<div class="tab" id="tab-shakes">
+  <div class="card">
+    <div class="ct">YOUR SHAKE RECIPES</div>
+    <p class="sub">All built from what you have — Vega, Naked PB, creatine, honey, milk.</p>
+    <div class="shake-card">
+      <div class="shake-title">POST-WORKOUT POWER SHAKE</div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>1.5 scoops Vega protein</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>1 cup 2% milk (Happy Planet)</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>2 tbsp Naked PB powder</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>1 tbsp Fireweed honey</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>5g creatine monohydrate</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>Handful of ice</span></div>
+      <div class="shake-macro">
+        <div><div style="color:var(--accent);font-family:'DM Mono',monospace;font-size:15px;">~380 kcal</div><div style="font-size:10px;color:var(--muted);">calories</div></div>
+        <div><div style="color:var(--orange);font-family:'DM Mono',monospace;font-size:15px;">~46g</div><div style="font-size:10px;color:var(--muted);">protein</div></div>
+        <div><div style="font-family:'DM Mono',monospace;font-size:15px;">~30g</div><div style="font-size:10px;color:var(--muted);">carbs</div></div>
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--muted);">Drink within 45 min of your workout. Honey replenishes glycogen fast. Add creatine here daily.</div>
+    </div>
+    <div class="shake-card">
+      <div class="shake-title">BEFORE BED RECOVERY SHAKE</div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>1 scoop Vega protein</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>3/4 cup cottage cheese — blend it in</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>1 tbsp Naked PB powder</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>1 tsp Fireweed honey</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>Splash of milk to thin it out</span></div>
+      <div class="shake-macro">
+        <div><div style="color:var(--accent);font-family:'DM Mono',monospace;font-size:15px;">~350 kcal</div><div style="font-size:10px;color:var(--muted);">calories</div></div>
+        <div><div style="color:var(--orange);font-family:'DM Mono',monospace;font-size:15px;">~48g</div><div style="font-size:10px;color:var(--muted);">protein</div></div>
+        <div><div style="font-family:'DM Mono',monospace;font-size:15px;">~18g</div><div style="font-size:10px;color:var(--muted);">carbs</div></div>
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--muted);">Cottage cheese = casein protein = slow release. Feeds your muscles all night while you sleep.</div>
+    </div>
+    <div class="shake-card">
+      <div class="shake-title">QUICK MORNING SHAKE</div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>1 scoop Vega protein</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>1 cup milk</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>1 tbsp Naked PB powder</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>1 tbsp collagen powder</span></div>
+      <div class="shake-ing"><div class="shake-dot"></div><span>1 tsp honey</span></div>
+      <div class="shake-macro">
+        <div><div style="color:var(--accent);font-family:'DM Mono',monospace;font-size:15px;">~290 kcal</div><div style="font-size:10px;color:var(--muted);">calories</div></div>
+        <div><div style="color:var(--orange);font-family:'DM Mono',monospace;font-size:15px;">~40g</div><div style="font-size:10px;color:var(--muted);">protein</div></div>
+        <div><div style="font-family:'DM Mono',monospace;font-size:15px;">~22g</div><div style="font-size:10px;color:var(--muted);">carbs</div></div>
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--muted);">Collagen adds joint support. Good if you're rushing before school.</div>
+    </div>
+    <div class="card" style="margin-top:4px;">
+      <div class="ct">CREATINE GUIDE</div>
+      <div class="tc"><div class="tt">What it does</div>Most research-backed supplement for muscle and strength. Increases ATP (muscle energy), letting you push harder on your last 2-3 reps.</div>
+      <div class="tc"><div class="tt">How to take it</div>5g per day, every single day — lift days AND rest days. Mix into your post-workout shake.</div>
+      <div class="tc"><div class="tt">What to expect</div>Week 1-2: gain 2-4 lbs from water inside your muscles. Not fat — your muscles just hold more fluid. Then real strength gains build over months.</div>
+    </div>
+  </div>
+</div>
+<div class="tab" id="tab-chat">
+  <div class="chat-container">
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg ai">
+        <div class="chat-avatar">💪</div>
+        <div class="chat-bubble">
+          <div class="chat-name">Coach AI</div>
+          What's up Jack — ask me anything about training, nutrition, or your bulk. I know your program, your stats, and your goals. What do you need?
+        </div>
+      </div>
+    </div>
+    <div class="chat-suggestions" id="chatSuggestions">
+      <button class="sugg-btn" onclick="sendSuggestion(this)">How do I progress on bench press?</button>
+      <button class="sugg-btn" onclick="sendSuggestion(this)">What should I eat before a workout?</button>
+      <button class="sugg-btn" onclick="sendSuggestion(this)">Why aren't I gaining weight?</button>
+      <button class="sugg-btn" onclick="sendSuggestion(this)">How long to hit 150 lbs?</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" class="chat-input" placeholder="Ask your coach anything..." onkeydown="if(event.key==='Enter')sendChat()"/>
+      <button class="chat-send" onclick="sendChat()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModalDirect()">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<script>
+var foodLog={},weightLog=[],workoutLog={},creatineLog={};
+try{foodLog=JSON.parse(localStorage.getItem('bu2_food')||'{}');}catch(e){}
+try{weightLog=JSON.parse(localStorage.getItem('bu2_weight')||'[]');}catch(e){}
+try{workoutLog=JSON.parse(localStorage.getItem('bu2_workout')||'{}');}catch(e){}
+try{creatineLog=JSON.parse(localStorage.getItem('bu2_creatine')||'{}');}catch(e){}
+var today=new Date().toLocaleDateString('en-CA');
+var pendingAiItems=[];
+var D=new Date();
+document.getElementById('hdrDate').textContent=D.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' '+D.getFullYear();
+function initCreatine(){var done=creatineLog[today];var b=document.getElementById('creatineBadge');b.className='creatine-badge'+(done?' done':'');b.textContent=done?'✓ Creatine done':'⚡ 5g creatine today';}
+function toggleCreatine(){creatineLog[today]=\!creatineLog[today];localStorage.setItem('bu2_creatine',JSON.stringify(creatineLog));initCreatine();}
+initCreatine();
+function showTab(id,btn){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('active');});document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');if(id==='weightlog')renderWeight();if(id==='dashboard')updateDash();}
+var MEAL_ORDER=['Breakfast','Pre-Workout','Lunch','Post-Workout','Dinner','Snack'];
+function getTF(){return foodLog[today]||[];}
+function addFood(){var name=document.getElementById('fn').value.trim();var cals=parseInt(document.getElementById('fc').value)||0;var prot=parseFloat(document.getElementById('fp').value)||0;var meal=document.getElementById('fm').value;if(\!name||\!cals){alert('Enter food name and calories.');return;}if(\!foodLog[today])foodLog[today]=[];foodLog[today].push({name:name,cals:cals,protein:prot,carbs:0,fat:0,meal:meal});localStorage.setItem('bu2_food',JSON.stringify(foodLog));document.getElementById('fn').value='';document.getElementById('fc').value='';document.getElementById('fp').value='';renderFood();updateDash();}
+function qa(name,cals,protein,carbs,fat,meal){if(\!foodLog[today])foodLog[today]=[];foodLog[today].push({name:name,cals:cals,protein:protein,carbs:carbs,fat:fat,meal:meal});localStorage.setItem('bu2_food',JSON.stringify(foodLog));renderFood();updateDash();}
+function removeFood(idx){foodLog[today].splice(idx,1);localStorage.setItem('bu2_food',JSON.stringify(foodLog));renderFood();updateDash();}
+function renderFood(){var items=getTF();var body=document.getElementById('flbody');if(\!items.length){body.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:18px;">No food logged yet.</div>';return;}var byMeal={};items.forEach(function(item,idx){if(\!byMeal[item.meal])byMeal[item.meal]=[];byMeal[item.meal].push(Object.assign({},item,{idx:idx}));});var html='';var tc=items.reduce(function(s,i){return s+i.cals;},0);var tp=items.reduce(function(s,i){return s+(i.protein||0);},0);MEAL_ORDER.filter(function(m){return byMeal[m];}).forEach(function(meal){var mc=byMeal[meal].reduce(function(s,i){return s+i.cals;},0);html+='<div class="ms"><div class="mh"><span>'+meal+'</span><span style="color:var(--accent);font-family:\'DM Mono\',monospace;">'+mc+' kcal</span></div>';byMeal[meal].forEach(function(item){html+='<div class="fi"><span class="fin">'+item.name+'</span><span class="fim">'+(item.protein?item.protein.toFixed(0)+'g P':'')+'</span><span class="fic">'+item.cals+' kcal</span><button class="brm" onclick="removeFood('+item.idx+')">×</button></div>';});html+='</div>';});html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:2px solid var(--border);"><span style="font-weight:700;">Total</span><span style="font-family:\'DM Mono\',monospace;font-size:11px;color:var(--muted);">'+tp.toFixed(0)+'g protein</span><span style="font-family:\'Bebas Neue\',sans-serif;font-size:20px;color:var(--accent);">'+tc+' kcal</span></div>';body.innerHTML=html;}
+function handlePhoto(e){var file=e.target.files[0];if(\!file)return;var reader=new FileReader();reader.onload=function(ev){var dataUrl=ev.target.result;var img=new Image();img.onload=function(){var canvas=document.createElement('canvas');var max=1024;var w=img.width,h=img.height;if(w>max||h>max){var r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r);}canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);var resized=canvas.toDataURL('image/jpeg',0.85).split(',')[1];var preview=document.getElementById('photoPreview');preview.src=dataUrl;preview.style.display='block';document.getElementById('photoArea').style.display='none';document.getElementById('aiLoading').style.display='block';document.getElementById('aiResult').style.display='none';analyzePhoto(resized,'image/jpeg');};img.src=dataUrl;};reader.readAsDataURL(file);}
+async function analyzePhoto(base64,mediaType){try{var resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:mediaType,data:base64}},{type:'text',text:'You are a precise sports nutritionist. Analyze this meal photo carefully. Identify every food item you can see. For each item, estimate the portion size based on what is visible and give realistic macro estimates for someone tracking a muscle-building diet. Return ONLY a valid JSON array — no markdown, no backticks, no explanation, just the raw JSON. Schema: [{"name":"string","portion":"string","calories":number,"protein":number,"carbs":number,"fat":number,"meal":"Breakfast|Lunch|Dinner|Snack|Pre-Workout|Post-Workout"}]. Be accurate and conservative with estimates.'}]}]}});if(\!resp.ok){var errText=await resp.text();throw new Error('API error '+resp.status+': '+errText);}var data=await resp.json();var text=(data.content||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');var clean=text.replace(/^```[\w]*\n?/,'').replace(/\n?```$/,'').trim();var start=clean.indexOf('[');var end=clean.lastIndexOf(']');if(start<0||end<0)throw new Error('No JSON array found in response');pendingAiItems=JSON.parse(clean.slice(start,end+1));if(\!Array.isArray(pendingAiItems)||\!pendingAiItems.length)throw new Error('Empty result');renderAiResult();}catch(err){console.error('Photo analysis error:',err);document.getElementById('aiLoading').style.display='none';document.getElementById('aiResult').style.display='block';document.getElementById('aiItems').innerHTML='<div style="color:var(--red);font-size:12px;padding:8px;line-height:1.6;">Could not analyze photo.<br><span style="color:var(--muted);font-size:11px;">'+err.message+'<br>Try a clearer photo or log manually.</span></div>';pendingAiItems=[];}}
+function renderAiResult(){document.getElementById('aiLoading').style.display='none';document.getElementById('aiResult').style.display='block';var totalCals=pendingAiItems.reduce(function(s,i){return s+i.calories;},0);var totalProt=pendingAiItems.reduce(function(s,i){return s+(i.protein||0);},0);var html=pendingAiItems.map(function(item){return '<div class="ai-item"><div><div style="font-weight:600;">'+item.name+'</div><div style="font-size:10px;color:var(--muted);">'+(item.portion||'')+'</div></div><div style="text-align:right;"><span class="ai-cals">'+item.calories+' kcal</span><div style="font-size:10px;color:var(--muted);">'+(item.protein||0)+'g P</div></div></div>';}).join('');html+='<div style="padding:8px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:12px;font-weight:700;"><span>Total</span><span style="color:var(--accent);font-family:\'DM Mono\',monospace;">'+totalCals+' kcal &middot; '+totalProt.toFixed(0)+'g protein</span></div>';document.getElementById('aiItems').innerHTML=html;}
+function logAiResult(){if(\!pendingAiItems.length)return;if(\!foodLog[today])foodLog[today]=[];pendingAiItems.forEach(function(item){foodLog[today].push({name:item.name,cals:item.calories,protein:item.protein||0,carbs:item.carbs||0,fat:item.fat||0,meal:item.meal||'Snack'});});localStorage.setItem('bu2_food',JSON.stringify(foodLog));renderFood();updateDash();resetPhoto();alert('Logged '+pendingAiItems.length+' items to your food diary\!');}
+function resetPhoto(){document.getElementById('photoPreview').style.display='none';document.getElementById('photoArea').style.display='block';document.getElementById('aiResult').style.display='none';document.getElementById('aiLoading').style.display='none';document.getElementById('photoInput').value='';pendingAiItems=[];}
+function updateDash(){var items=getTF();var tc=items.reduce(function(s,i){return s+i.cals;},0);var tp=items.reduce(function(s,i){return s+(i.protein||0);},0);var tcarb=items.reduce(function(s,i){return s+(i.carbs||0);},0);var tfat=items.reduce(function(s,i){return s+(i.fat||0);},0);var TARGET=3100,pct=Math.min(1,tc/TARGET);document.getElementById('calEaten').textContent=tc;document.getElementById('calRem').textContent=Math.max(0,TARGET-tc);document.getElementById('dprot').textContent=tp.toFixed(0)+'g';document.getElementById('calCircle').style.strokeDashoffset=219.9-(219.9*pct);document.getElementById('barp').style.width=Math.min(100,(tp/150)*100)+'%';document.getElementById('barc').style.width=Math.min(100,(tcarb/380)*100)+'%';document.getElementById('barf').style.width=Math.min(100,(tfat/90)*100)+'%';document.getElementById('mvp').textContent=tp.toFixed(0)+'g';document.getElementById('mvc').textContent=tcarb.toFixed(0)+'g';document.getElementById('mvf').textContent=tfat.toFixed(0)+'g';var latest=weightLog.length?weightLog[weightLog.length-1].weight:130;document.getElementById('dc').textContent=latest;document.getElementById('dr').textContent=Math.max(0,(150-latest).toFixed(1));var gained=latest-115,wpct=Math.max(0,Math.min(100,(gained/35)*100));document.getElementById('gb').style.width=wpct+'%';document.getElementById('gp').textContent=Math.round((gained/35)*100)+'% to goal';}
+var mealPlan={mon:{label:'Monday — Upper Push (Lift Day)',meals:[{time:'Breakfast 7am',items:[['Eggs x3 scrambled + toast x2 with PB and honey',480],['Liberte yogurt + honey',150],['Collagen powder mixed into yogurt',35]]},{time:'Pre-Workout 11am',items:[['Toast x2 with peanut butter and honey',310],['Milk 1 cup',120]]},{time:'Post-Workout 1pm',items:[['Vega shake 1.5 scoops + milk + Naked PB + honey + creatine',380],['Protein bar',200]]},{time:'Lunch 2pm',items:[['Deli meat sandwich — bread x2, salami, cheddar, mustard',420]]},{time:'Dinner 7pm',items:[['Chicken breast 200g + white rice 1.5 cups',640]]},{time:'Before Bed',items:[['Cottage cheese 3/4 cup + honey + Naked PB powder',260]]}]},tue:{label:'Tuesday — Lower Squat (Lift Day)',meals:[{time:'Breakfast',items:[['Eggs x3 + toast x2',360],['Yogurt bowl + honey',150],['Collagen',35]]},{time:'Mid Morning',items:[['Milk 1 cup + Naked PB powder mixed in',180],['Protein bar',200]]},{time:'Lunch',items:[['Big deli sandwich — double the meat + cheddar x2',530]]},{time:'Pre-Workout',items:[['Toast + PB + honey',280]]},{time:'Post-Workout',items:[['Vega shake + creatine + milk',300]]},{time:'Dinner',items:[['Chicken 200g + rice 1.5 cups',640]]}]},wed:{label:'Wednesday — Rest Day',meals:[{time:'Breakfast',items:[['Eggs x3 + toast x2 with PB',400],['Yogurt bowl',130]]},{time:'Lunch',items:[['Deli sandwich + cheddar on side',480]]},{time:'Snack',items:[['Cottage cheese + honey',170],['Protein bar',200]]},{time:'Shake',items:[['Vega + Naked PB + milk + creatine',300]]},{time:'Dinner',items:[['Chicken 200g + rice 1.5 cups',640]]},{time:'Before Bed',items:[['Before bed recovery shake',350]]}]},thu:{label:'Thursday — Upper Pull (Lift Day)',meals:[{time:'Breakfast',items:[['Eggs x3 + toast x2',360],['Collagen powder + milk',155]]},{time:'Pre-Workout',items:[['Toast + honey + Vega half scoop',250]]},{time:'Post-Workout',items:[['Full Vega shake + Naked PB + honey + creatine',380],['Protein bar',200]]},{time:'Lunch',items:[['Big deli sandwich',520]]},{time:'Dinner',items:[['Chicken 200g + rice 1.5 cups',640]]},{time:'Before Bed',items:[['Cottage cheese + honey + Naked PB',260]]}]},fri:{label:'Friday — Lower Deadlift (Lift Day)',meals:[{time:'Breakfast',items:[['Eggs x3 + yogurt bowl + toast x2',510]]},{time:'Snack',items:[['PB and honey on toast',280],['Milk 1 cup',120]]},{time:'Lunch',items:[['Deli sandwich + cheddar',480]]},{time:'Pre-Workout',items:[['Vega shake + honey',230]]},{time:'Post-Workout',items:[['Full Vega shake + creatine + Naked PB',380]]},{time:'Dinner',items:[['Chicken 200g + rice 1.5 cups',640]]}]},sat:{label:'Saturday — Rest Day',meals:[{time:'Breakfast',items:[['Big egg scramble — 4 eggs + toast x3 + PB',600]]},{time:'Lunch',items:[['Deli sandwich + yogurt',530]]},{time:'Snack',items:[['Protein bar + milk',320]]},{time:'Shake',items:[['Vega shake + creatine',280]]},{time:'Dinner',items:[['Chicken 200g + rice 1.5 cups',640]]},{time:'Before Bed',items:[['Cottage cheese + honey',170]]}]},sun:{label:'Sunday — Rest and Prep Day',meals:[{time:'Breakfast',items:[['Eggs x3 + toast x2 + yogurt bowl',530]]},{time:'Lunch',items:[['Big deli sandwich + cheddar',530]]},{time:'Afternoon',items:[['Vega shake + Naked PB + creatine',340],['Protein bar',200]]},{time:'Dinner',items:[['Chicken 200g + rice 1.5 cups',640]]},{time:'Before Bed',items:[['Recovery shake — cottage cheese + Vega',350]]}]}};
+function showMealDay(day,btn){document.querySelectorAll('.mptb').forEach(function(t){t.classList.remove('active');});btn.classList.add('active');renderMealDay(day);}
+function renderMealDay(day){var plan=mealPlan[day];var total=0;var html='<div style="font-size:11px;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">'+plan.label+'</div>';plan.meals.forEach(function(meal){var mt=meal.items.reduce(function(s,i){return s+i[1];},0);total+=mt;html+='<div class="mb2"><div class="mbt2">'+meal.time+' — '+mt+' kcal</div>';meal.items.forEach(function(item){html+='<div class="mi"><span>'+item[0]+'</span><span class="mic">'+(item[1]?item[1]+' kcal':'')+'</span></div>';});html+='</div>';});html+='<div class="dtotal"><span style="color:var(--muted);">TOTAL</span><span style="color:var(--accent);">'+total+' kcal</span></div>';document.getElementById('mpContent').innerHTML=html;}
+renderMealDay('mon');
+var workouts=[{day:'Monday',type:'UPPER — PUSH',training:true,exercises:[{name:'Barbell Bench Press',sets:'4 × 8–10',tip:'Touch lower chest, full lockout. Control the descent — 2 seconds down.'},{name:'Incline Dumbbell Press',sets:'3 × 10–12',tip:'30-45° incline. Upper chest. Slow the negative for more tension.'},{name:'Overhead Press',sets:'3 × 10',tip:'Brace core hard. Press up and slightly back at the top.'},{name:'Lateral Raises',sets:'3 × 12–15',tip:'Light weight, strict form. Lead with elbows.'},{name:'Tricep Pushdowns',sets:'3 × 12',tip:'Elbows tucked at sides. Full extension. Squeeze at the bottom.'},{name:'Cable or DB Chest Fly',sets:'3 × 12',tip:'Wide arc, feel the chest stretch. Squeeze across at the top.'}],videos:[{name:'Bench Press — Perfect Form Guide',channel:'Jeff Nippard',url:'https://www.youtube.com/results?search_query=bench+press+form+jeff+nippard',thumb:'🏋️'},{name:'Overhead Press Tutorial',channel:'Alan Thrall',url:'https://www.youtube.com/results?search_query=overhead+press+form+alan+thrall',thumb:'💪'},{name:'Complete Push Day Guide',channel:'Jeff Nippard',url:'https://www.youtube.com/results?search_query=push+day+hypertrophy+guide+jeff+nippard',thumb:'📺'}],nutrition:'Load carbs before and after. Toast + PB + honey 60-90 min pre-workout. Vega shake immediately post. 3,100+ kcal today.'},{day:'Tuesday',type:'LOWER — SQUAT',training:true,exercises:[{name:'Barbell Back Squat',sets:'4 × 6–8',tip:'Brace hard before descent. Hit depth — thighs parallel or below. Drive through heels.'},{name:'Leg Press',sets:'3 × 12',tip:'High and wide foot placement for glutes and hamstrings. Full range.'},{name:'Romanian Deadlift',sets:'3 × 10',tip:'Hinge at hips — feel the hamstring stretch. Keep bar close to your legs.'},{name:'Leg Extension',sets:'3 × 12–15',tip:'Full extension. Squeeze at the top. Isolates quads.'},{name:'Leg Curl',sets:'3 × 12',tip:'Do not let hips rise. Slow the negative. Squeeze at the top.'},{name:'Calf Raises',sets:'4 × 15–20',tip:'Full stretch at bottom. Full contraction at top.'}],videos:[{name:'How to Squat — Complete Tutorial',channel:'Alan Thrall',url:'https://www.youtube.com/results?search_query=how+to+squat+properly+alan+thrall',thumb:'🦵'},{name:'Romanian Deadlift Form',channel:'Jeff Nippard',url:'https://www.youtube.com/results?search_query=romanian+deadlift+form+jeff+nippard',thumb:'🏋️'},{name:'Leg Day Science Guide',channel:'Jeff Nippard',url:'https://www.youtube.com/results?search_query=leg+day+science+jeff+nippard',thumb:'📺'}],nutrition:'Leg day burns the most calories of any session. Big pre-workout meal. Post-workout shake critical.'},{day:'Wednesday',type:'REST — ACTIVE RECOVERY',training:false,exercises:[],videos:[{name:'Full Body Stretching Routine',channel:'Tom Merrick',url:'https://www.youtube.com/results?search_query=full+body+stretching+routine+tom+merrick',thumb:'🧘'},{name:'How to Recover Faster',channel:'Jeff Nippard',url:'https://www.youtube.com/results?search_query=muscle+recovery+science+jeff+nippard',thumb:'😴'}],nutrition:'Rest days still need 3,000+ kcal. Your muscles are rebuilding. Hit your protein. Take your creatine.'},{day:'Thursday',type:'UPPER — PULL',training:true,exercises:[{name:'Pull-Ups or Lat Pulldown',sets:'4 × 8–10',tip:'Pull elbows DOWN and BACK — not just your hands. Feel your lats fire.'},{name:'Barbell Row',sets:'4 × 10',tip:'Hip hinge, flat back. Pull to lower chest. Squeeze shoulder blades together at top.'},{name:'Seated Cable Row',sets:'3 × 12',tip:'Sit tall. Full stretch at front. Pull to belly button. Chest proud.'},{name:'Face Pulls',sets:'3 × 15',tip:'Pull to forehead, elbows high. Critical for rear delts and shoulder health.'},{name:'Barbell or DB Curl',sets:'3 × 12',tip:'No swinging. Full stretch at bottom. Peak contraction at top.'},{name:'Hammer Curls',sets:'3 × 12',tip:'Neutral grip (thumbs up). Works brachialis — adds thickness to arms.'}],videos:[{name:'Pull-Up Progression for Beginners',channel:'Calisthenic Movement',url:'https://www.youtube.com/results?search_query=pull+up+progression+beginners',thumb:'💪'},{name:'Back Training Science',channel:'Jeff Nippard',url:'https://www.youtube.com/results?search_query=back+training+science+jeff+nippard',thumb:'🏋️'},{name:'Barbell Row Form Tutorial',channel:'Alan Thrall',url:'https://www.youtube.com/results?search_query=barbell+row+form+tutorial+alan+thrall',thumb:'📺'}],nutrition:'Big back muscles demand big protein. Hit 150g protein today. Before-bed cottage cheese shake tonight.'},{day:'Friday',type:'LOWER — DEADLIFT',training:true,exercises:[{name:'Conventional Deadlift',sets:'4 × 5',tip:'Bar over mid-foot. Flat back. Push the floor away — do not just yank up. Keep bar close to shins.'},{name:'Bulgarian Split Squat',sets:'3 × 10 each leg',tip:'Back foot elevated. Front knee tracks over toes. Build up slowly — these are brutal.'},{name:'Hip Thrust',sets:'3 × 12',tip:'Upper back on bench, bar on hips with pad. Drive up. Squeeze glutes hard at top.'},{name:'Leg Extension',sets:'3 × 15',tip:'Quad finisher. Full range. Squeeze at top.'},{name:'Leg Curl',sets:'3 × 12',tip:'Hamstring finisher. Slow the negative.'},{name:'Calf Raises',sets:'4 × 20',tip:'High volume. Full stretch every rep.'}],videos:[{name:'How to Deadlift — Step by Step',channel:'Alan Thrall',url:'https://www.youtube.com/results?search_query=how+to+deadlift+alan+thrall',thumb:'🏋️'},{name:'Bulgarian Split Squat Guide',channel:'Jeff Nippard',url:'https://www.youtube.com/results?search_query=bulgarian+split+squat+jeff+nippard',thumb:'🦵'},{name:'Deadlift Science',channel:'Jeff Nippard',url:'https://www.youtube.com/results?search_query=deadlift+science+jeff+nippard',thumb:'📺'}],nutrition:'Heaviest session of the week. Eat bigger pre-workout today. Do not train fasted. Post-workout shake immediately after.'},{day:'Saturday',type:'REST DAY',training:false,exercises:[],videos:[{name:'Mobility for Lifters',channel:'Tom Merrick',url:'https://www.youtube.com/results?search_query=mobility+for+lifters+tom+merrick',thumb:'🧘'}],nutrition:'Rest day. Eat at your normal level. Focus on hitting protein. Prep chicken and rice for the week.'},{day:'Sunday',type:'REST AND PREP DAY',training:false,exercises:[],videos:[{name:'Meal Prep for Muscle Building',channel:'Greg Doucette',url:'https://www.youtube.com/results?search_query=meal+prep+muscle+building+greg+doucette',thumb:'🍳'}],nutrition:'Cook a big batch of chicken and rice today. This one habit separates people who hit their goals from those who do not.'}];
+function buildWorkoutList(){var todayName=new Date().toLocaleDateString('en-US',{weekday:'long'});var list=document.getElementById('wdaysList');list.innerHTML=workouts.map(function(w,i){var isToday=w.day===todayName;var topExs=w.exercises.slice(0,3).map(function(e){return e.name;}).join(', ');var tagClass=isToday?'today-tag':w.training?'lift':'rest';var tagText=isToday?'TODAY':'LIFT DAY';if(\!w.training)tagText='REST';return '<div class="wday '+(w.training?'training':'')+' '+(isToday?'today':'')+'" onclick="openModal('+i+')">'+'<div class="wd-top">'+'<div><div class="wd-day">'+w.day+'</div><div class="wd-type">'+w.type+'</div></div>'+'<div style="display:flex;align-items:center;gap:8px;"><span class="wd-tag '+tagClass+'">'+tagText+'</span><span style="color:var(--muted);font-size:18px;">›</span></div>'+'</div>'+(w.exercises.length?'<div class="wd-preview">'+topExs+(w.exercises.length>3?' +more':'')+'</div>':'<div class="wd-preview">Light activity, stretching, recovery</div>')+'</div>';}).join('');}
+buildWorkoutList();
+var WORKOUT_MUSCLES={0:{primary:['chest','front_delts','triceps'],secondary:['side_delts','traps','abs']},1:{primary:['quads','glutes','hamstrings'],secondary:['calves','lower_back','abs']},2:{primary:[],secondary:[]},3:{primary:['lats','traps','rear_delts','biceps'],secondary:['rhomboids','forearms','lower_back']},4:{primary:['hamstrings','glutes','lower_back'],secondary:['quads','lats','traps','forearms']},5:{primary:[],secondary:[]},6:{primary:[],secondary:[]}};
+var MUSCLE_DISPLAY={chest:'Chest',front_delts:'Front Delts',triceps:'Triceps',side_delts:'Side Delts',traps:'Traps',abs:'Abs',quads:'Quads',glutes:'Glutes',hamstrings:'Hamstrings',calves:'Calves',lower_back:'Lower Back',lats:'Lats',rear_delts:'Rear Delts',biceps:'Biceps',rhomboids:'Rhomboids',forearms:'Forearms'};
+function makeSVG(activePr,activeSc,view){function col(name){if(activePr.indexOf(name)>=0)return{f:'rgba(212,255,71,0.88)',s:'#c8f135',w:'1.2',glow:true};if(activeSc.indexOf(name)>=0)return{f:'rgba(255,107,53,0.70)',s:'#ff6b35',w:'1.0',glow:true};return{f:'rgba(255,255,255,0.08)',s:'rgba(255,255,255,0.20)',w:'0.5',glow:false};}function seg(name,d){var c=col(name);var g=c.glow?' filter="url(#glow)"':'';return'<path d="'+d+'" fill="'+c.f+'" stroke="'+c.s+'" stroke-width="'+c.w+'" stroke-linejoin="round"'+g+'/>';}var defs='<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';if(view==='front'){return'<svg viewBox="0 0 100 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">'+defs+'<path d="M50,3 C46,3 43,5 42,8 L40,14 C36,15 31,18 27,23 C22,29 20,36 20,43 L19,72 C18,80 17,89 17,95 L18,110 C19,116 20,120 20,124 L19,147 C19,155 20,163 21,170 L22,188 C22,193 25,196 28,196 L36,196 L37,175 C37,170 38,166 40,165 L43,164 L45,196 L55,196 L57,164 L60,165 C62,166 63,170 63,175 L64,196 L72,196 C75,196 78,193 78,188 L79,170 C80,163 81,155 81,147 L80,124 C80,120 81,116 82,110 L83,95 C83,89 82,80 81,72 L80,43 C80,36 78,29 73,23 C69,18 64,15 60,14 L58,8 C57,5 54,3 50,3 Z" fill="#1a1a1a" stroke="#333" stroke-width="0.8"/><ellipse cx="50" cy="5" rx="8" ry="5" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>'+seg('traps','M40,14 C37,16 33,20 31,26 C34,27 38,26 41,23 C43,20 42,17 40,14 Z')+seg('traps','M60,14 C63,16 67,20 69,26 C66,27 62,26 59,23 C57,20 58,17 60,14 Z')+seg('front_delts','M20,33 C16,36 14,43 16,51 C18,56 22,57 25,54 C27,49 26,41 23,36 Z')+seg('front_delts','M80,33 C84,36 86,43 84,51 C82,56 78,57 75,54 C73,49 74,41 77,36 Z')+seg('side_delts','M14,40 C11,44 11,51 13,57 C15,60 18,59 19,56 C19,50 17,44 14,40 Z')+seg('side_delts','M86,40 C89,44 89,51 87,57 C85,60 82,59 81,56 C81,50 83,44 86,40 Z')+seg('chest','M41,23 C39,26 37,30 37,35 C40,36 45,36 50,35 C55,36 60,36 63,35 C63,30 61,26 59,23 C56,22 53,21 50,21 C47,21 44,22 41,23 Z')+seg('chest','M37,35 C36,39 36,45 38,49 C42,52 47,53 50,52 C53,53 58,52 62,49 C64,45 64,39 63,35 C60,36 55,36 50,35 C45,36 40,36 37,35 Z')+seg('biceps','M15,53 C12,58 11,68 13,77 C15,82 19,83 22,80 C24,74 23,62 20,55 Z')+seg('biceps','M85,53 C88,58 89,68 87,77 C85,82 81,83 78,80 C76,74 77,62 80,55 Z')+seg('triceps','M11,53 C8,59 8,70 10,79 C12,83 15,83 16,80 C15,72 14,61 13,54 Z')+seg('triceps','M89,53 C92,59 92,70 90,79 C88,83 85,83 84,80 C85,72 86,61 87,54 Z')+seg('forearms','M11,81 C9,88 9,99 11,107 C13,111 17,111 18,108 C18,99 16,89 14,82 Z')+seg('forearms','M89,81 C91,88 91,99 89,107 C87,111 83,111 82,108 C82,99 84,89 86,82 Z')+seg('abs','M43,52 L43,61 C45,63 50,63 50,63 L50,52 Z')+seg('abs','M57,52 L57,61 C55,63 50,63 50,63 L50,52 Z')+seg('abs','M43,64 L43,73 C45,75 50,75 50,75 L50,64 Z')+seg('abs','M57,64 L57,73 C55,75 50,75 50,75 L50,64 Z')+seg('abs','M43,76 L43,85 C45,87 50,87 50,87 L50,76 Z')+seg('abs','M57,76 L57,85 C55,87 50,87 50,87 L50,76 Z')+seg('abs','M38,50 C36,58 35,69 37,78 C39,82 42,82 43,79 C42,69 41,58 40,49 Z')+seg('abs','M62,50 C64,58 65,69 63,78 C61,82 58,82 57,79 C58,69 59,58 60,49 Z')+seg('quads','M45,103 C43,111 43,126 44,138 C45,146 48,149 50,149 C52,149 55,146 56,138 C57,126 57,111 55,103 C53,100 47,100 45,103 Z')+seg('quads','M39,105 C36,113 35,127 36,140 C37,148 41,152 45,149 C47,142 46,126 45,113 C43,108 41,105 39,105 Z')+seg('quads','M55,130 C53,136 53,143 55,148 C57,151 60,151 62,148 C63,143 62,135 60,130 C58,128 56,128 55,130 Z')+seg('quads','M45,130 C47,136 47,143 45,148 C43,151 40,151 38,148 C37,143 38,135 40,130 C42,128 44,128 45,130 Z')+seg('quads','M61,105 C64,113 65,127 64,140 C63,148 59,152 55,149 C53,142 54,126 55,113 C57,108 59,105 61,105 Z')+seg('calves','M36,158 C33,165 32,177 34,188 C36,195 40,197 43,195 C46,188 45,173 44,160 Z')+seg('calves','M64,158 C67,165 68,177 66,188 C64,195 60,197 57,195 C54,188 55,173 56,160 Z')+'</svg>';}else{return'<svg viewBox="0 0 100 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">'+defs+'<path d="M50,3 C46,3 43,5 42,8 L40,14 C36,15 31,18 27,23 C22,29 20,36 20,43 L19,72 C18,80 17,89 17,95 L18,110 C19,116 20,120 20,124 L19,147 C19,155 20,163 21,170 L22,188 C22,193 25,196 28,196 L36,196 L37,175 C37,170 38,166 40,165 L43,164 L45,196 L55,196 L57,164 L60,165 C62,166 63,170 63,175 L64,196 L72,196 C75,196 78,193 78,188 L79,170 C80,163 81,155 81,147 L80,124 C80,120 81,116 82,110 L83,95 C83,89 82,80 81,72 L80,43 C80,36 78,29 73,23 C69,18 64,15 60,14 L58,8 C57,5 54,3 50,3 Z" fill="#1a1a1a" stroke="#333" stroke-width="0.8"/><ellipse cx="50" cy="5" rx="8" ry="5" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>'+seg('traps','M40,14 C37,17 33,21 31,27 C35,31 43,34 50,34 C57,34 65,31 69,27 C67,21 63,17 60,14 C57,13 53,12 50,12 C47,12 43,13 40,14 Z')+seg('traps','M31,27 C29,33 29,41 31,47 C36,50 43,51 50,51 C57,51 64,50 69,47 C71,41 71,33 69,27 C65,31 57,34 50,34 C43,34 35,31 31,27 Z')+seg('rear_delts','M20,33 C16,37 14,44 16,52 C18,57 22,58 25,55 C27,50 26,42 23,37 Z')+seg('rear_delts','M80,33 C84,37 86,44 84,52 C82,57 78,58 75,55 C73,50 74,42 77,37 Z')+seg('rhomboids','M38,35 C36,40 36,47 38,52 C41,54 46,54 50,53 C54,54 59,54 62,52 C64,47 64,40 62,35 C59,37 55,38 50,38 C45,38 41,37 38,35 Z')+seg('lats','M19,46 C15,53 13,66 15,79 C17,88 22,93 27,90 C31,83 32,68 30,55 C27,49 23,44 19,46 Z')+seg('lats','M81,46 C85,53 87,66 85,79 C83,88 78,93 73,90 C69,83 68,68 70,55 C73,49 77,44 81,46 Z')+seg('lats','M27,90 C25,97 25,105 27,112 C30,116 35,116 38,113 C39,106 39,96 37,89 Z')+seg('lats','M73,90 C75,97 75,105 73,112 C70,116 65,116 62,113 C61,106 61,96 63,89 Z')+seg('triceps','M14,53 C11,59 10,71 12,81 C14,86 18,87 20,84 C22,77 21,64 18,56 Z')+seg('triceps','M86,53 C89,59 90,71 88,81 C86,86 82,87 80,84 C78,77 79,64 82,56 Z')+seg('forearms','M11,83 C9,91 9,102 11,110 C13,114 17,114 18,111 C18,102 16,91 14,84 Z')+seg('forearms','M89,83 C91,91 91,102 89,110 C87,114 83,114 82,111 C82,102 84,91 86,84 Z')+seg('lower_back','M43,53 C41,61 40,73 41,84 C42,90 45,92 47,91 C49,85 49,72 48,60 Z')+seg('lower_back','M57,53 C59,61 60,73 59,84 C58,90 55,92 53,91 C51,85 51,72 52,60 Z')+seg('lower_back','M41,84 C40,92 39,103 41,112 C43,117 46,118 48,116 C49,109 49,97 48,87 Z')+seg('lower_back','M59,84 C60,92 61,103 59,112 C57,117 54,118 52,116 C51,109 51,97 52,87 Z')+seg('glutes','M27,113 C23,119 21,131 23,143 C25,152 32,157 38,153 C43,146 43,131 41,120 C38,113 32,110 27,113 Z')+seg('glutes','M73,113 C77,119 79,131 77,143 C75,152 68,157 62,153 C57,146 57,131 59,120 C62,113 68,110 73,113 Z')+seg('hamstrings','M27,153 C23,162 22,177 24,191 C26,199 31,202 36,199 C40,191 40,175 38,161 C35,153 30,150 27,153 Z')+seg('hamstrings','M38,151 C35,160 35,176 37,190 C38,198 42,200 45,198 C47,190 47,173 46,160 C44,153 41,149 38,151 Z')+seg('hamstrings','M73,153 C77,162 78,177 76,191 C74,199 69,202 64,199 C60,191 60,175 62,161 C65,153 70,150 73,153 Z')+seg('hamstrings','M62,151 C65,160 65,176 63,190 C62,198 58,200 55,198 C53,190 53,173 54,160 C56,153 59,149 62,151 Z')+seg('calves','M28,205 C25,213 24,224 26,232 C28,237 32,238 36,236 C39,229 38,216 36,207 Z')+seg('calves','M36,205 C34,213 34,225 36,233 C38,238 41,238 43,234 C44,227 43,214 41,207 Z')+seg('calves','M72,205 C75,213 76,224 74,232 C72,237 68,238 64,236 C61,229 62,216 64,207 Z')+seg('calves','M64,205 C66,213 66,225 64,233 C62,238 59,238 57,234 C56,227 57,214 59,207 Z')+'</svg>';}}
+function openModal(idx){var w=workouts[idx];var m=WORKOUT_MUSCLES[idx]||{primary:[],secondary:[]};var html='<div class="modal-title">'+w.day.toUpperCase()+'</div><div class="modal-type">'+w.type+'</div>';if(w.training&&m.primary.length){html+='<div class="muscle-wrap"><div class="muscle-side"><div class="muscle-side-label">Front</div>'+makeSVG(m.primary,m.secondary,'front')+'</div><div style="width:1px;background:var(--border);margin:0 4px;"></div><div class="muscle-side"><div class="muscle-side-label">Back</div>'+makeSVG(m.primary,m.secondary,'back')+'</div></div><div class="muscle-legend"><div class="leg-item"><div class="leg-dot pr"></div>Primary</div><div class="leg-item"><div class="leg-dot sc"></div>Secondary</div></div><div class="muscle-tags-wrap"><div class="muscle-tags-title">Muscles Worked</div><div class="muscle-tags">';m.primary.forEach(function(t){html+='<span class="mtag pr">'+(MUSCLE_DISPLAY[t]||t)+'</span>';});m.secondary.forEach(function(t){html+='<span class="mtag sc">'+(MUSCLE_DISPLAY[t]||t)+'</span>';});html+='</div></div>';}if(w.exercises.length){html+='<table class="ex-table"><thead><tr><th>Exercise</th><th>Sets</th></tr></thead><tbody>';w.exercises.forEach(function(e){html+='<tr><td><div style="font-weight:600;">'+e.name+'</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">'+e.tip+'</div></td><td class="ex-sets-td">'+e.sets+'</td></tr>';});html+='</tbody></table>';}html+='<div class="yt-section"><div class="yt-label">📺 YouTube — Watch Before You Lift</div><div class="yt-grid">';w.videos.forEach(function(v){html+='<a href="'+v.url+'" target="_blank" rel="noopener" class="yt-card"><div class="yt-thumb">'+v.thumb+'</div><div class="yt-info"><div class="yt-name">'+v.name+'</div><div class="yt-ch">'+v.channel+'</div></div><span class="yt-badge">▶ YT</span></a>';});html+='</div></div><div class="nut-tip"><strong>Nutrition for today: </strong>'+w.nutrition+'</div>';document.getElementById('modalBody').innerHTML=html;document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(e){if(e.target===document.getElementById('modalOverlay'))closeModalDirect();}
+function closeModalDirect(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function logSet(){var name=document.getElementById('en').value.trim();var sets=document.getElementById('es').value;var reps=document.getElementById('er').value;var weight=document.getElementById('ew').value;if(\!name){alert('Enter exercise name');return;}if(\!workoutLog[today])workoutLog[today]=[];workoutLog[today].push({name:name,sets:sets,reps:reps,weight:weight});localStorage.setItem('bu2_workout',JSON.stringify(workoutLog));renderSets();['en','es','er','ew'].forEach(function(id){document.getElementById(id).value='';});}
+function renderSets(){var sets=workoutLog[today]||[];var c=document.getElementById('loggedSets');if(\!sets.length){c.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px;">Nothing logged yet today.</div>';return;}c.innerHTML=sets.map(function(s){return'<div class="lsi"><span>'+s.name+'</span><span class="lst">'+(s.sets?s.sets+'× ':'')+''+(s.reps?s.reps+' reps':'')+''+(s.weight?' @ '+s.weight+'lb':'')+'</span></div>';}).join('');}
+renderSets();
+function logWeight(){var val=parseFloat(document.getElementById('wi').value);if(\!val||val<80||val>400){alert('Enter a valid weight in lbs');return;}weightLog.push({weight:val,date:today});localStorage.setItem('bu2_weight',JSON.stringify(weightLog));document.getElementById('wi').value='';renderWeight();updateDash();}
+function renderWeight(){var ec=document.getElementById('wEntries'),ch=document.getElementById('wChart');if(\!weightLog.length){ec.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px;">No entries yet.</div>';ch.innerHTML='<div style="color:var(--muted);font-size:11px;align-self:center;margin:auto;">Log weight to see chart</div>';return;}var last=weightLog.slice(-14);var minW=Math.min.apply(null,last.map(function(e){return e.weight;}))-1;var maxW=Math.max.apply(null,last.map(function(e){return e.weight;}))+1;ch.innerHTML=last.map(function(e){var h=maxW===minW?50:Math.round(((e.weight-minW)/(maxW-minW))*85)+10;return'<div class="cbc"><div class="cbar" style="height:'+h+'%"></div><div class="cbl">'+e.date.slice(5)+'</div></div>';}).join('');var rev=weightLog.slice().reverse();ec.innerHTML=rev.map(function(e,i){var prev=rev[i+1];var delta='';if(prev){var d=e.weight-prev.weight;delta='<span class="wedelta '+(d>=0?'up':'dn')+'">'+(d>=0?'↑':'↓')+Math.abs(d).toFixed(1)+'</span>';}return'<div class="wei"><span class="wev">'+e.weight+' lbs</span><span class="wed2">'+e.date+'</span>'+delta+'</div>';}).join('');}
+renderWeight();renderFood();updateDash();
+var chatHistory=[];
+var chatBusy=false;
+var COACH_SYSTEM="You are Jack's personal AI gym coach inside his BULK UP fitness tracker app. Everything you know about him:\n- 16 years old, Grade 11, Vancouver BC, West Side\n- Currently 130 lbs, goal is 150 lbs by summer (needs to gain 20 lbs)\n- Has been lifting 3 months, already gained 15 lbs\n- Trains at the Arbutus Club Vancouver (premier private club, full weight room, sauna)\n- Follows a 4-day Upper/Lower split: Mon Push, Tue Lower/Squat, Thu Pull, Fri Deadlift\n- Daily calorie target 3100 kcal, protein target 150g\n- Supplements: Vega plant protein, Sports Research creatine monohydrate 5g daily, Naked PB powder, collagen powder, fireweed honey\n- Fridge/pantry: Dairyland 2% milk, cottage cheese, Liberte yogurt, eggs, deli meat salami/ham, cheddar cheese, bread, organic peanut butter, chicken breast, white rice\n- Uses sauna post-workout\nYour style: direct, no BS, smart, encouraging but honest. Talk like a coach who gets that Jack is a busy 16-year-old student. Be specific and actionable. Use **bold** for key points. Keep it concise.";
+function sendSuggestion(btn){var text=btn.textContent;document.getElementById('chatSuggestions').style.display='none';appendUserMsg(text);callCoach(text);}
+function sendChat(){if(chatBusy)return;var inp=document.getElementById('chatInput');var text=inp.value.trim();if(\!text)return;inp.value='';document.getElementById('chatSuggestions').style.display='none';appendUserMsg(text);callCoach(text);}
+function appendUserMsg(text){chatHistory.push({role:'user',content:text});var msgs=document.getElementById('chatMessages');msgs.innerHTML+='<div class="chat-msg user"><div class="chat-avatar">J</div><div class="chat-bubble">'+escHtml(text)+'</div></div>';scrollChat();}
+function appendAiMsg(text){var msgs=document.getElementById('chatMessages');msgs.innerHTML+='<div class="chat-msg ai"><div class="chat-avatar">💪</div><div class="chat-bubble"><div class="chat-name">Coach AI</div><div class="chat-md">'+formatMd(text)+'</div></div></div>';scrollChat();}
+function showTyping(){var msgs=document.getElementById('chatMessages');msgs.innerHTML+='<div class="chat-msg ai" id="typingMsg"><div class="chat-avatar">💪</div><div class="chat-bubble"><div class="chat-typing"><div class="chat-dot"></div><div class="chat-dot"></div><div class="chat-dot"></div></div></div></div>';scrollChat();}
+function hideTyping(){var t=document.getElementById('typingMsg');if(t)t.remove();}
+function scrollChat(){var m=document.getElementById('chatMessages');m.scrollTop=m.scrollHeight;}
+function escHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function formatMd(t){return t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^- (.+)$/gm,'<li>$1</li>').replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');}
+async function callCoach(userMsg){chatBusy=true;var sendBtn=document.querySelector('.chat-send');if(sendBtn)sendBtn.disabled=true;showTyping();try{var resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:600,system:COACH_SYSTEM,messages:chatHistory})});if(\!resp.ok)throw new Error('API error '+resp.status);var data=await resp.json();var reply=(data.content||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');chatHistory.push({role:'assistant',content:reply});hideTyping();appendAiMsg(reply);}catch(err){hideTyping();appendAiMsg('Connection issue — this works on the published GitHub Pages URL. Error: '+err.message);}chatBusy=false;if(sendBtn)sendBtn.disabled=false;}
+</script>
+</body>
+</html>
